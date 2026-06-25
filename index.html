@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RHIP Unified Impact Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+          <div>
+            <strong>RHIP</strong>
+            <span>Unified Impact</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">OV</span>
+            Overview
+          </button>
+          <div class="nav-group">
+            <button class="nav-item" data-view="stakeholders">
+              <span class="nav-icon">SV</span>
+              Stakeholder Views
+            </button>
+            <div class="stakeholder-shortcuts" aria-label="Stakeholder shortcuts">
+              <button data-stakeholder="government">Government</button>
+              <button data-stakeholder="industry">Industry</button>
+              <button data-stakeholder="clinicians">Clinicians</button>
+              <button data-stakeholder="researchers">Researchers</button>
+              <button data-stakeholder="community">Community</button>
+            </div>
+          </div>
+          <button class="nav-item" data-view="lifelong">
+            <span class="nav-icon">LH</span>
+            Life-long Health
+          </button>
+          <button class="nav-item" data-view="collaboration">
+            <span class="nav-icon">CH</span>
+            Collaboration Hub
+          </button>
+          <button class="nav-item" data-view="reports">
+            <span class="nav-icon">RP</span>
+            Reports
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="eyebrow">Current lens</span>
+          <strong id="sidebarLens">Adult health</strong>
+          <p id="sidebarLensText">Funding, clinical services and active research are filtered across the precinct.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="story-label">D. Impact Storytelling</span>
+            <h1 id="pageTitle">RHIP Unified Impact Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search">
+              <span>Search</span>
+              <input id="globalSearch" type="search" placeholder="Projects, partners, trials..." />
+            </label>
+            <button class="ghost-button" id="exportButton">Export Brief</button>
+          </div>
+        </header>
+
+        <section class="view active" id="overviewView">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <span class="eyebrow">Randwick Health & Innovation Precinct</span>
+              <h2>Connecting People.<br />Accelerating Discovery.<br />Improving Lifelong Health.</h2>
+              <p>
+                Together, RHIP turns research into real-world impact through shared evidence,
+                cross-sector collaboration and clinical translation.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" data-scroll="storyCards">Explore Impact</button>
+                <button class="ghost-button" data-view-target="collaboration">View Opportunities</button>
+              </div>
+            </div>
+            <div class="hero-metrics" id="overviewKpis"></div>
+            <div class="hero-life">
+              <div class="hero-life-head">
+                <strong>Impact Across the Life Course</strong>
+                <button class="link-button" data-view-target="lifelong">Explore all stages</button>
+              </div>
+              <div class="stage-track" id="stageTrack"></div>
+            </div>
+          </div>
+
+          <div class="story-grid" id="storyCards">
+            <article class="panel story-card">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Current highlights</span>
+                  <h3>What changed recently</h3>
+                </div>
+              </div>
+              <div class="timeline" id="achievementTimeline"></div>
+            </article>
+
+            <article class="panel story-card">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Collaboration opportunities</span>
+                  <h3>Who RHIP is seeking</h3>
+                </div>
+              </div>
+              <div class="notice-list" id="noticeList"></div>
+              <button class="link-button" data-view-target="collaboration">View all opportunities</button>
+            </article>
+
+            <article class="panel story-card">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Active clinical trials</span>
+                  <h3>Translation pipeline</h3>
+                </div>
+              </div>
+              <div class="trial-visual">
+                <div class="donut"><strong>85</strong><span>Total trials</span></div>
+                <div class="trial-legend">
+                  <span><b></b>42 Recruiting</span>
+                  <span><b></b>28 In progress</span>
+                  <span><b></b>15 Completed</span>
+                </div>
+              </div>
+              <button class="link-button" data-view-target="stakeholders">View clinical view</button>
+            </article>
+
+            <article class="panel story-card">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">News & updates</span>
+                  <h3>Precinct pulse</h3>
+                </div>
+              </div>
+              <div class="event-list" id="eventList"></div>
+              <button class="link-button" data-view-target="reports">Build impact brief</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="stakeholdersView">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Stakeholder views</span>
+              <h2>Explore every perspective, not only your own.</h2>
+            </div>
+            <div class="segmented" id="stakeholderTabs"></div>
+          </div>
+
+          <div class="stakeholder-layout">
+            <div>
+              <div class="kpi-grid compact" id="stakeholderKpis"></div>
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <span class="eyebrow" id="stakeholderPurposeLabel">Purpose</span>
+                    <h3 id="stakeholderHeadline">Government View</h3>
+                  </div>
+                </div>
+                <p class="large-copy" id="stakeholderPurpose"></p>
+                <div class="viz-grid" id="stakeholderViz"></div>
+              </article>
+            </div>
+
+            <aside class="panel recommendation-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Cross-stakeholder</span>
+                  <h3>Recommended for you</h3>
+                </div>
+              </div>
+              <div id="recommendationList"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="lifelongView">
+          <section class="life-filter" aria-label="Life stage filter">
+            <div>
+              <span class="eyebrow">Global life-stage filter</span>
+              <strong id="lifeStageSummary">Adult</strong>
+            </div>
+            <div class="stage-track secondary" id="stageTrackSecondary"></div>
+          </section>
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">RHIP differentiator</span>
+              <h2>Life-long health impact view</h2>
+            </div>
+          </div>
+          <div class="lifelong-grid" id="lifelongGrid"></div>
+        </section>
+
+        <section class="view" id="collaborationView">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Core innovation</span>
+              <h2>Collaboration Hub</h2>
+            </div>
+            <div class="filter-chips" id="projectFilters"></div>
+          </div>
+          <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <section class="view" id="reportsView">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Reports</span>
+              <h2>Build a stakeholder-ready impact brief.</h2>
+            </div>
+          </div>
+          <div class="reports-layout">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Brief builder</span>
+                  <h3>Included sections</h3>
+                </div>
+              </div>
+              <div class="check-list" id="reportChecks"></div>
+            </article>
+            <article class="panel report-preview">
+              <span class="eyebrow">Preview</span>
+              <h3 id="reportTitle">RHIP Adult Health Impact Brief</h3>
+              <p id="reportSummary">
+                A concise summary of priority metrics, collaboration opportunities and current translation activity.
+              </p>
+              <div id="reportBadges"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="ecosystem-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Ecosystem diagram</span>
+              <h2>Continuous knowledge exchange</h2>
+            </div>
+          </div>
+          <div class="ecosystem" id="ecosystemDiagram" aria-label="Interactive ecosystem diagram"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="contactDialog">
+      <form method="dialog" class="dialog-card">
+        <button class="dialog-close" value="close" aria-label="Close dialog">x</button>
+        <span class="eyebrow">Collaboration request</span>
+        <h2 id="dialogTitle">Project contact</h2>
+        <p id="dialogCopy"></p>
+        <div class="dialog-actions">
+          <button class="ghost-button" value="close">Cancel</button>
+          <button class="primary-button" value="confirm" id="dialogConfirm">Send request</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
